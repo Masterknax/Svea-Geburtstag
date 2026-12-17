@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Familienbank Online – Mein Konto</title>
+<title>Meyer Bank Online – Mein Konto</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="top">
   <div class="top-inner">
-    <div class="brand"><span class="logo" aria-hidden="true">F</span> Familienbank Online</div>
+    <div class="brand"><span class="logo" aria-hidden="true">M</span> Meyer Bank Online</div>
     <div class="session">
       <span class="lock"><span class="dot" aria-hidden="true"></span> Sicher angemeldet</span>
       <span>Svea</span>
@@ -56,7 +56,7 @@
         <li>
           <div>
             <div class="tx-title">Geburtstagsüberweisung <span class="tag">Neu</span></div>
-            <div class="tx-meta">Von: Deine Familie · Verwendungszweck: Alles Gute zum 18.!</div>
+            <div class="tx-meta">Von: Deine Familie Meyer· Verwendungszweck: Alles Gute zum 18.!</div>
           </div>
           <div class="amount in" id="txAmount">+0,00 €</div>
         </li>
@@ -77,9 +77,6 @@
   </section>
 </main>
 
-<footer>
-  Familienbank Online ist ein Scherz zum Geburtstag. Hier wird kein echtes Konto geführt, bitte gib keine echten Zugangsdaten ein.
-</footer>
 
 <script src="config.js"></script>
 <script>
@@ -108,10 +105,10 @@
   function show(msg) { result.hidden = false; result.textContent = msg; }
 
   document.getElementById("payout").addEventListener("click", () => {
-    show("Deine Auszahlung wurde vorgemerkt. Sie wird dir persönlich überreicht, frag am besten bei deiner Familie nach.");
+    show("Deine Auszahlung wurde vorgemerkt.");
   });
   document.getElementById("limit").addEventListener("click", () => {
-    show("Das Limit kann nur durch Wachsen, Arbeiten oder Erben erhöht werden. Wir arbeiten an einer vierten Option.");
+    show("Leider derzeit nicht möglich.");
   });
 
 </script>

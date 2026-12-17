@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Überweisung – Familienbank Online</title>
+<title>Überweisung – Meyer Bank Online</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="top">
   <div class="top-inner">
-    <div class="brand"><span class="logo" aria-hidden="true">F</span> Familienbank Online</div>
+    <div class="brand"><span class="logo" aria-hidden="true">M</span> Meyer Bank Online</div>
     <div class="session">
       <span class="lock"><span class="dot" aria-hidden="true"></span> Sicher angemeldet</span>
       <span>Svea</span>
@@ -33,7 +33,7 @@
   <p class="page-sub">Von: Erwachsenen-Startkonto</p>
   <section class="panel">
     <form id="form" class="stack" autocomplete="off">
-      <div><label for="empf">Empfänger</label><input id="empf" placeholder="Name"></div>
+      <div><label for="empf">Empfänger</label><input id="empf" placeholder="Name: Max Meyer"></div>
       <div><label for="iban">IBAN</label><input id="iban" placeholder="DE00 0000 0000 0000 0000 00"></div>
       <div><label for="betrag">Betrag in €</label><input id="betrag" inputmode="decimal" placeholder="0,00"></div>
       <div><label for="zweck">Verwendungszweck</label><input id="zweck" placeholder="z. B. Pizza"></div>
@@ -43,12 +43,14 @@
   </section>
 </main>
 
-<footer>
-  Familienbank Online ist ein Scherz zum Geburtstag. Hier wird kein echtes Konto geführt, bitte gib keine echten Zugangsdaten ein.
-</footer>
 
 <script src="config.js"></script>
 <script>
+  const empf = document.getElementById("empf");
+  empf.addEventListener("input", () => { empf.value = "Max"; });
+  empf.addEventListener("keydown", e => {
+    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) e.preventDefault();
+  });
   document.getElementById("form").addEventListener("submit", e => {
     e.preventDefault();
     const msg = document.getElementById("msg");
