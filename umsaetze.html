@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Umsätze – Familienbank Online</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><span class="logo" aria-hidden="true">F</span> Familienbank Online</div>
+    <div class="session">
+      <span class="lock"><span class="dot" aria-hidden="true"></span> Sicher angemeldet</span>
+      <span>Svea</span>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Hauptmenü">
+  <div class="tabs-inner">
+    <a href="index.html">Übersicht</a>
+    <a href="umsaetze.html" aria-current="page">Umsätze</a>
+    <a href="ueberweisung.html">Überweisung</a>
+    <a href="sparen.html">Sparen</a>
+    <a href="postfach.html">Postfach</a>
+  </div>
+</nav>
+
+<main>
+  <h1 class="page-title">Umsätze</h1>
+  <p class="page-sub">Erwachsenen-Startkonto · Alle Buchungen seit der Kontoeröffnung</p>
+  <section class="panel">
+    <ul class="tx">
+      <li>
+        <div><div class="tx-title">Geburtstagsüberweisung <span class="tag">Neu</span></div>
+        <div class="tx-meta">Von: Deine Familie · Verwendungszweck: Alles Gute zum 18.!</div></div>
+        <div class="amount in" id="txAmount">+0,00 €</div>
+      </li>
+      <li>
+        <div><div class="tx-title">Kindheit, Laufzeitende</div>
+        <div class="tx-meta">Vertrag wurde planmäßig beendet</div></div>
+        <div class="amount">0,00 €</div>
+      </li>
+      <li>
+        <div><div class="tx-title">Ausrede „Dafür bin ich zu jung“, Kündigung</div>
+        <div class="tx-meta">Gilt ab heute nicht mehr</div></div>
+        <div class="amount">0,00 €</div>
+      </li>
+      <li>
+        <div><div class="tx-title">Kontoführung Erwachsenenleben</div>
+        <div class="tx-meta">Im ersten Jahr kostenlos, danach Nerven</div></div>
+        <div class="amount">0,00 €</div>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  Familienbank Online ist ein Scherz zum Geburtstag. Hier wird kein echtes Konto geführt, bitte gib keine echten Zugangsdaten ein.
+</footer>
+
+<script src="config.js"></script>
+<script>document.getElementById("txAmount").textContent = "+" + fmt(BETRAG);</script>
+</body>
+</html>

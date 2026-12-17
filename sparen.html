@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sparen – Familienbank Online</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><span class="logo" aria-hidden="true">F</span> Familienbank Online</div>
+    <div class="session">
+      <span class="lock"><span class="dot" aria-hidden="true"></span> Sicher angemeldet</span>
+      <span>Svea</span>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Hauptmenü">
+  <div class="tabs-inner">
+    <a href="index.html">Übersicht</a>
+    <a href="umsaetze.html">Umsätze</a>
+    <a href="ueberweisung.html">Überweisung</a>
+    <a href="sparen.html" aria-current="page">Sparen</a>
+    <a href="postfach.html">Postfach</a>
+  </div>
+</nav>
+
+<main>
+  <h1 class="page-title">Sparen</h1>
+  <p class="page-sub">Deine Sparziele und was das Startguthaben schon davon abdeckt</p>
+  <section class="panel" id="goals"></section>
+</main>
+
+<footer>
+  Familienbank Online ist ein Scherz zum Geburtstag. Hier wird kein echtes Konto geführt, bitte gib keine echten Zugangsdaten ein.
+</footer>
+
+<script src="config.js"></script>
+<script>
+  const goals = [["Führerschein", 2500], ["Erste eigene Wohnung (Kaution)", 3000], ["Weltreise", 8000]];
+  document.getElementById("goals").innerHTML = goals.map(([name, ziel]) => {
+    const p = Math.min(100, Math.round(BETRAG / ziel * 100));
+    return `<div class="goal"><div class="goal-head"><span>${name}</span><span>${fmt(BETRAG)} von ${fmt(ziel)} · ${p} %</span></div>
+      <div class="bar" role="img" aria-label="${p} Prozent erreicht"><span style="width:${p}%"></span></div></div>`;
+  }).join("");
+</script>
+</body>
+</html>

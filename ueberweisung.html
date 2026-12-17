@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Überweisung – Familienbank Online</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><span class="logo" aria-hidden="true">F</span> Familienbank Online</div>
+    <div class="session">
+      <span class="lock"><span class="dot" aria-hidden="true"></span> Sicher angemeldet</span>
+      <span>Svea</span>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Hauptmenü">
+  <div class="tabs-inner">
+    <a href="index.html">Übersicht</a>
+    <a href="umsaetze.html">Umsätze</a>
+    <a href="ueberweisung.html" aria-current="page">Überweisung</a>
+    <a href="sparen.html">Sparen</a>
+    <a href="postfach.html">Postfach</a>
+  </div>
+</nav>
+
+<main>
+  <h1 class="page-title">Überweisung</h1>
+  <p class="page-sub">Von: Erwachsenen-Startkonto</p>
+  <section class="panel">
+    <form id="form" class="stack" autocomplete="off">
+      <div><label for="empf">Empfänger</label><input id="empf" placeholder="Name"></div>
+      <div><label for="iban">IBAN</label><input id="iban" placeholder="DE00 0000 0000 0000 0000 00"></div>
+      <div><label for="betrag">Betrag in €</label><input id="betrag" inputmode="decimal" placeholder="0,00"></div>
+      <div><label for="zweck">Verwendungszweck</label><input id="zweck" placeholder="z. B. Pizza"></div>
+      <div><button class="btn-solid" type="submit">Jetzt überweisen</button></div>
+    </form>
+    <div class="msg" id="msg" role="status" hidden></div>
+  </section>
+</main>
+
+<footer>
+  Familienbank Online ist ein Scherz zum Geburtstag. Hier wird kein echtes Konto geführt, bitte gib keine echten Zugangsdaten ein.
+</footer>
+
+<script src="config.js"></script>
+<script>
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const msg = document.getElementById("msg");
+    msg.hidden = false;
+    msg.textContent = "Überweisung abgelehnt: Dein Startguthaben ist ein Geschenk und darf nur ausgegeben, nicht verschenkt werden. Aus Sicherheitsgründen wurden keine Daten gesendet.";
+  });
+</script>
+</body>
+</html>
