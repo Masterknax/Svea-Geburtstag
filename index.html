@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Familienbank Online – Mein Konto</title>
+<style>
+  :root {
+    --navy: #14263f;
+    --navy-2: #1d3557;
+    --paper: #eef1f5;
+    --card: #ffffff;
+    --line: #d9dfe7;
+    --text: #1b2430;
+    --muted: #5d6b7c;
+    --credit: #12804f;
+    --credit-bg: #e3f4ec;
+    --gold: #d99a1c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--paper);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  /* Kopfzeile */
+  header.top { background: var(--navy); color: #fff; }
+  .top-inner {
+    max-width: 960px; margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; letter-spacing: .01em; }
+  .logo {
+    width: 32px; height: 32px; border-radius: 8px; background: var(--gold); color: var(--navy);
+    display: grid; place-items: center; font-weight: 800; font-size: 1.05rem;
+  }
+  .session { font-size: .85rem; color: #b8c4d6; display: flex; align-items: center; gap: 14px; }
+  .session .lock { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ad08f; display: inline-block; }
+
+  nav.tabs { background: var(--navy-2); }
+  .tabs-inner { max-width: 960px; margin: 0 auto; padding: 0 20px; display: flex; gap: 4px; overflow-x: auto; }
+  .tabs a {
+    text-decoration: none; color: #c9d4e4; font-size: .92rem; padding: 12px 14px; white-space: nowrap;
+    border-bottom: 3px solid transparent;
+  }
+  .tabs a[aria-current="page"] { color: #fff; border-bottom-color: var(--gold); font-weight: 600; }
+
+  main { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
+
+  /* Mitteilung */
+  .notice {
+    background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--gold);
+    border-radius: 10px; padding: 18px 20px; margin-bottom: 24px;
+  }
+  .notice h1 { margin: 0 0 4px; font-size: 1.5rem; line-height: 1.25; }
+  .notice p { margin: 0; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+
+  /* Kontokarte */
+  .account {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #fff; border-radius: 14px; padding: 24px;
+  }
+  .account .label { color: #aebbd0; font-size: .88rem; }
+  .account .name { font-size: 1.15rem; font-weight: 600; margin: 2px 0 18px; }
+  .balance-label { color: #aebbd0; font-size: .88rem; }
+  .balance { font-size: 2.8rem; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .iban { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.18); font-size: .85rem; color: #aebbd0; }
+  .iban span { color: #fff; font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  button {
+    font: inherit; cursor: pointer; border-radius: 8px; padding: 10px 16px; border: 1px solid transparent; font-weight: 600;
+  }
+  .btn-primary { background: var(--gold); color: var(--navy); }
+  .btn-primary:hover { background: #e8a92b; }
+  .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+  .btn-ghost:hover { background: rgba(255,255,255,.08); }
+
+  .result {
+    margin-top: 16px; background: rgba(255,255,255,.1); border-radius: 10px; padding: 14px 16px; font-size: .95rem;
+  }
+  .result[hidden] { display: none; }
+
+  /* Umsätze */
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .panel h2 { margin: 0 0 4px; font-size: 1.1rem; }
+  .panel .sub { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+  ul.tx { list-style: none; margin: 0; padding: 0; }
+  ul.tx li {
+    display: flex; justify-content: space-between; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line);
+  }
+  ul.tx li:first-child { border-top: 0; }
+  .tx-title { font-weight: 600; }
+  .tx-meta { color: var(--muted); font-size: .85rem; }
+  .amount { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .amount.in { color: var(--credit); }
+  .tag {
+    display: inline-block; font-size: .75rem; font-weight: 600; background: var(--credit-bg); color: var(--credit);
+    border-radius: 99px; padding: 2px 9px; margin-left: 6px; vertical-align: 1px;
+  }
+
+  .hint { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .hint h2 { margin: 0 0 6px; font-size: 1.05rem; }
+  .hint p { margin: 0; color: var(--muted); }
+
+  footer { max-width: 960px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: .8rem; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><span class="logo" aria-hidden="true">F</span> Familienbank Online</div>
+    <div class="session">
+      <span class="lock"><span class="dot" aria-hidden="true"></span> Sicher angemeldet</span>
+      <span>Svea</span>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Hauptmenü">
+  <div class="tabs-inner">
+    <a href="#" aria-current="page">Übersicht</a>
+    <a href="#">Umsätze</a>
+    <a href="#">Überweisung</a>
+    <a href="#">Sparen</a>
+    <a href="#">Postfach</a>
+  </div>
+</nav>
+
+<main>
+  <section class="notice" aria-live="polite">
+    <h1>Alles Gute zum 18. Geburtstag, Svea!</h1>
+    <p>Neue Nachricht: Ab heute giltst du als volljährig. Dein Erwachsenen-Startguthaben ist eingegangen.</p>
+  </section>
+
+  <div class="grid">
+    <section class="account" aria-label="Kontoübersicht">
+      <div class="label">Konto</div>
+      <div class="name">Erwachsenen-Startkonto</div>
+      <div class="balance-label">Aktueller Kontostand</div>
+      <div class="balance" id="balance" aria-live="polite">0,00 €</div>
+      <div class="iban">IBAN <span>DE18 0018 2018 0018 1800 18</span></div>
+
+      <div class="actions">
+        <button class="btn-primary" id="payout" type="button">Auszahlung anfordern</button>
+        <button class="btn-ghost" id="limit" type="button">Limit erhöhen</button>
+      </div>
+      <div class="result" id="result" role="status" hidden></div>
+    </section>
+
+    <section class="panel" aria-label="Letzte Umsätze">
+      <h2>Letzte Umsätze</h2>
+      <p class="sub">Heute, 18. Geburtstag</p>
+      <ul class="tx">
+        <li>
+          <div>
+            <div class="tx-title">Geburtstagsüberweisung <span class="tag">Neu</span></div>
+            <div class="tx-meta">Von: Deine Familie · Verwendungszweck: Alles Gute zum 18.!</div>
+          </div>
+          <div class="amount in" id="txAmount">+0,00 €</div>
+        </li>
+        <li>
+          <div>
+            <div class="tx-title">Kindheit, Laufzeitende</div>
+            <div class="tx-meta">Vertrag wurde planmäßig beendet</div>
+          </div>
+          <div class="amount">0,00 €</div>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="hint">
+    <h2>Neu ab 18: Verantwortung</h2>
+    <p>Du darfst jetzt eigene Verträge abschließen, wählen gehen und Steuern zahlen. Das Startguthaben solltest du trotzdem nicht in Steuern stecken.</p>
+  </section>
+</main>
+
+<footer>
+  Familienbank Online ist ein Scherz zum Geburtstag. Hier wird kein echtes Konto geführt, bitte gib keine echten Zugangsdaten ein.
+</footer>
+
+<script>
+  // Hier den Betrag anpassen (in Euro):
+  const BETRAG = 100;
+
+  const fmt = n => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  const balance = document.getElementById("balance");
+  const txAmount = document.getElementById("txAmount");
+  const result = document.getElementById("result");
+
+  txAmount.textContent = "+" + fmt(BETRAG);
+
+  // Einmaliger Moment: Kontostand zählt hoch
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) {
+    balance.textContent = fmt(BETRAG);
+  } else {
+    const duration = 1600;
+    const start = performance.now();
+    const tick = now => {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      balance.textContent = fmt(BETRAG * eased);
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function show(msg) { result.hidden = false; result.textContent = msg; }
+
+  document.getElementById("payout").addEventListener("click", () => {
+    show("Deine Auszahlung wurde vorgemerkt. Sie wird dir persönlich überreicht, frag am besten bei deiner Familie nach.");
+  });
+  document.getElementById("limit").addEventListener("click", () => {
+    show("Das Limit kann nur durch Wachsen, Arbeiten oder Erben erhöht werden. Wir arbeiten an einer vierten Option.");
+  });
+
+  // Menü-Links sollen nirgends hinspringen
+  document.querySelectorAll('.tabs a').forEach(a => a.addEventListener("click", e => e.preventDefault()));
+</script>
+</body>
+</html>
